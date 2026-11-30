@@ -1,0 +1,32 @@
+@'
+# Archivos de sistema y temporales
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# Visual Studio y compilaciones C++
+.vs/
+*.user
+*.tlog
+*.lastbuildstate
+*.obj
+*.ilk
+*.pdb
+*.recipe
+*.exe
+*.dll
+**/x64/
+**/x86/
+**/Debug/
+**/Release/
+
+# Dependencias y builds comunes
+node_modules/
+__pycache__/
+.venv/
+venv/
+build/
+dist/
+out/
+'@ | Set-Content -Path ".gitignore" -Encoding utf8tf8
