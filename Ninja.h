@@ -55,3 +55,78 @@ void Ninja::cargar_ninja(String^ ruta_sprite_ninja)
 	ancho = sprite_ninja->Width / 3;
 	alto = sprite_ninja->Height / 4;
 }
+
+void Ninja::dibujar_ninja(Graphics^ graphics)
+{
+	Rectangle origen = Rectangle(indice_columnas * ancho, indice_filas * alto, ancho, alto);
+	Rectangle destino = Rectangle(x, y, ancho * escala, alto * escala);
+
+	graphics->InterpolationMode = System::Drawing::Drawing2D::InterpolationMode::NearestNeighbor;
+	graphics->PixelOffsetMode = System::Drawing::Drawing2D::PixelOffsetMode::Half;
+	graphics->DrawImage(sprite_ninja, destino, origen, GraphicsUnit::Pixel);
+}
+
+void Ninja::cambiar_direccion(Direccion nueva_direccion)
+{
+	direccion = nueva_direccion;
+
+	if (direccion == Direccion::Arriba)
+	{
+		dx = 0;
+		dy = -velocidad;
+		indice_filas = 3;
+	}
+
+	else if (direccion == Direccion::Abajo)
+	{
+		dx = 0;
+		dy = velocidad;
+		indice_filas = 0;
+	}
+
+	else if (direccion == Direccion::Izquierda)
+	{
+		dx = -velocidad;
+		dy = 0;
+		indice_filas = 1;
+	}
+
+	else if (direccion == Direccion::Derecha)
+	{
+		dx = velocidad;
+		dy = 0;
+		indice_filas = 2;
+	}
+
+	else
+	{
+		dx = 0;
+		dy = 0;
+	}
+}
+
+void Ninja::mover_ninja(int ancho_ventana, int alto_ventana)
+{
+	x = x + dx;
+	y = y + dy;
+
+	if (x < 0)
+	{
+		x = 0;
+	}
+
+	if (x + ancho * escala > ancho_ventana)
+	{
+		x = ancho_ventana - ancho * escala;
+	}
+
+	if (y < 0)
+	{
+		y = 0;
+	}
+
+	if (y + alto * escala > alto_ventana)
+	{
+		y = alto_ventana - alto * escala;
+	}
+}
