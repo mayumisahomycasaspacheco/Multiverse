@@ -10,9 +10,10 @@ private:
 	int ancho, alto;
 	int escala;
 	int cuadro;
+	int contador;
 	Bitmap^ sprite;
 public:
-	Shuriken(int ancho_ventana, Random^ azar, Bitmap^ sprite);
+	Shuriken(int ancho_ventana, int alto_ventana, Random^ azar, Bitmap^ sprite);
 	~Shuriken();
 
 	void dibujar_shuriken(Graphics^ graphics);
@@ -21,15 +22,17 @@ public:
 	Rectangle area_colision();
 };
 
-Shuriken::Shuriken(int ancho_ventana, Random^ azar, Bitmap^ sprite)
+Shuriken::Shuriken(int ancho_ventana, int alto_ventana, Random^ azar, Bitmap^ sprite)
 {
 	this->sprite = sprite;
 	escala = 1;
 	ancho = sprite->Width / 3;
 	alto = sprite->Height / 4;
+	cuadro = 0;
+	contador = 0;
 
-	x = azar->Next(2, 5);
-	y = 0;
+	x = azar->Next(0, ancho_ventana - ancho * escala);
+	y = azar->Next(0, ancho_ventana - alto * escala);
 
 	dx = azar->Next(2, 5);
 
@@ -39,6 +42,11 @@ Shuriken::Shuriken(int ancho_ventana, Random^ azar, Bitmap^ sprite)
 	}
 
 	dy = azar->Next(2, 5);
+
+	if (azar->Next(0, 2) == 0)
+	{
+		dy = -dy;
+	}
 }
 
 Shuriken::~Shuriken()
@@ -85,9 +93,22 @@ void Shuriken::mover_shuriken(int ancho_ventana, int alto_ventana)
 		y = alto_ventana - alto * escala;
 		dy = -dy;
 	}
+
+	contador = contador + 1;
+
+	if (contador >= 2)
+	{
+		contador = 0;
+		cuadro = cuadro + 1;
+
+		if (cuadro > 11)
+		{
+			cuadro = 0;
+		}
+	}
 }
 
 Rectangle Shuriken::area_colision()
 {
-	return Rectangle(x + 8, y + 8, ancho * escala - 16, alto * escala - 16);
+	return Rectangle(x + 5, y + 5, ancho * escala - 10, alto * escala - 10);
 }
