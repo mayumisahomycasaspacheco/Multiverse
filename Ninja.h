@@ -129,4 +129,43 @@ void Ninja::mover_ninja(int ancho_ventana, int alto_ventana)
 	{
 		y = alto_ventana - alto * escala;
 	}
+
+	if (dx != 0 || dy != 0)
+	{
+		contador = contador + 1;
+
+		if (contador >= 5)
+		{
+			contador = 0;
+
+			indice_columnas = indice_columnas + 1;
+
+			if (indice_columnas > 2)
+			{
+				indice_columnas = 0;
+			}
+		}
+	}
+
+	else
+	{
+		contador = 0;
+		indice_columnas = 0;
+	}
+}
+
+void Ninja::regresar_inicio()
+{
+	x = 200;
+	y = 300;
+	dx = 0;
+	dy = 0;
+	direccion = Direccion::Ninguna;
+	indice_columnas = 0;
+	contador = 0;
+}
+
+Rectangle Ninja::area_colision()
+{
+	return Rectangle(x + 4, y + 4, ancho * escala - 8, alto * escala - 8);
 }
