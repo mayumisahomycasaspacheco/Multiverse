@@ -142,6 +142,7 @@
     <ClCompile Include="Form_Menu.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Controladora.h" />
     <ClInclude Include="Form_Game1.h">
       <FileType>CppForm</FileType>
     </ClInclude>

@@ -36,9 +36,9 @@ public:
 
 Controladora::Controladora()
 {
-	sprite_shuriken = gcnew Bitmap("sprites/shuriken.png");
+	sprite_shuriken = gcnew Bitmap("sprites/Sprite-0002.png");
 	ninja = gcnew Ninja();
-	ninja->cargar_ninja("sprites/ninja.png");
+	ninja->cargar_ninja("sprites/Sprite-0001.png");
 	shurikens = gcnew List<Shuriken^>();
 	azar = gcnew Random();
 
@@ -94,4 +94,81 @@ void Controladora::mover(int ancho_ventana, int alto_ventana)
 
 	int transcurrido = (int)(DateTime::Now - inicio).TotalSeconds;
 	segundos_restantes = tiempo_total - transcurrido;
+
+	if (segundos_restantes <= 0)
+	{
+		segundos_restantes = 0;
+		estado = 1;
+	}
+}
+
+void Controladora::revisar_colisiones(int ancho_ventana, int alto_ventana)
+{
+	if (estado != 0)
+	{
+		return;
+	}
+
+	for (int i = shurikens->Count - 1; i >= 0; i--)
+	{
+		for (int j = i - 1; j >= 0; j--)
+		{
+			if (shurikens[i]->area_colision().IntersectsWith(shurikens[i]->area_colision()))
+			{
+				shurikens->RemoveAt(i);
+				shurikens->RemoveAt(j);
+
+				shurikens->Add(gcnew Shuriken(ancho_ventana, alto_ventana, azar, sprite_shuriken));
+
+				return;
+			}
+		}
+	}
+
+	for (int i = 0; i < shurikens->Count; i++)
+	{
+		if (ninja->area_colision().IntersectsWith(shurikens[i]->area_colision()))
+		{
+			vidas = vidas - 1;
+			ninja->regresar_inicio();
+
+			if (vidas <= 0)
+			{
+				vidas = 0;
+				estado = 2;
+			}
+
+			break;
+		}
+	}
+}
+
+void Controladora::dibujar(Graphics^ graphics)
+{
+	for (int i = 0; i < shurikens->Count; i++)
+	{
+		shurikens[i]->dibujar_shuriken(graphics);
+	}
+
+	ninja->dibujar_ninja(graphics);
+
+	System::Drawing::Font^ fuente = gcnew System::Drawing::Font("Arial", 14);
+	graphics->DrawString("Vidas: " + vidas + "     Tiempo: " + segundos_restantes, fuente, Brushes::Black, 10, 10);
+
+	if (estado == 1)
+	{
+		System::Drawing::Font^ fuente_grande = gcnew System::Drawing::Font("Arial", 40);
+		graphics->DrawString("GANASTE", fuente_grande, Brushes::Green, 150, 150);
+	}
+
+	else if (estado == 2)
+	{
+		System::Drawing::Font^ fuente_grande = gcnew System::Drawing::Font("Arial", 40);
+		graphics->DrawString("PERDISTE", fuente_grande, Brushes::Red, 150, 150);
+	}
+}
+
+bool Controladora::juego_terminado()
+{
+	return estado != 0;
 }
