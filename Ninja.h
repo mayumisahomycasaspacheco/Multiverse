@@ -36,8 +36,8 @@ Ninja::Ninja()
 	y = 300;
 	dx = 0;
 	dy = 0;
-	escala = 2;
-	velocidad = 4;
+	escala = 3;
+	velocidad = 12;
 	indice_filas = 0;
 	indice_columnas = 0;
 	contador = 0;

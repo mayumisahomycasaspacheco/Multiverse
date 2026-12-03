@@ -25,23 +25,23 @@ public:
 Shuriken::Shuriken(int ancho_ventana, int alto_ventana, Random^ azar, Bitmap^ sprite)
 {
 	this->sprite = sprite;
-	escala = 1;
+	escala = 2;
 	ancho = sprite->Width / 3;
 	alto = sprite->Height / 4;
 	cuadro = 0;
 	contador = 0;
 
 	x = azar->Next(0, ancho_ventana - ancho * escala);
-	y = azar->Next(0, ancho_ventana - alto * escala);
+	y = azar->Next(0, alto_ventana - alto * escala);
 
-	dx = azar->Next(2, 5);
+	dx = azar->Next(3, 6);
 
 	if (azar->Next(0, 2) == 0)
 	{
 		dx = -dx;
 	}
 
-	dy = azar->Next(2, 5);
+	dy = azar->Next(3, 6);
 
 	if (azar->Next(0, 2) == 0)
 	{

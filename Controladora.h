@@ -113,7 +113,7 @@ void Controladora::revisar_colisiones(int ancho_ventana, int alto_ventana)
 	{
 		for (int j = i - 1; j >= 0; j--)
 		{
-			if (shurikens[i]->area_colision().IntersectsWith(shurikens[i]->area_colision()))
+			if (shurikens[i]->area_colision().IntersectsWith(shurikens[j]->area_colision()))
 			{
 				shurikens->RemoveAt(i);
 				shurikens->RemoveAt(j);

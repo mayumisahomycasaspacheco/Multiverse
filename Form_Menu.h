@@ -1,4 +1,5 @@
 #pragma once
+#include "Form_Game1.h"
 
 namespace Multiverse {
 
@@ -128,7 +129,10 @@ namespace Multiverse {
 #pragma endregion
 private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) 
 {
-
+	this->Hide();
+	Form_Game1^ form_juego = gcnew Form_Game1();
+	form_juego->ShowDialog();
+	this->Show();
 }
 private: System::Void button2_Click(System::Object^ sender, System::EventArgs^ e) 
 {
