@@ -90,3 +90,72 @@ void Planta::aplicar_direccion()
 	}
 }
 
+void Planta::dibujar_planta(Graphics^ graphics)
+{
+	Rectangle origen = Rectangle(indice_columnas * ancho, indice_filas * alto, ancho, alto);
+	Rectangle destino = Rectangle(x, y, ancho * escala, alto * escala);
+
+	graphics->InterpolationMode = System::Drawing::Drawing2D::InterpolationMode::NearestNeighbor;
+	graphics->PixelOffsetMode = System::Drawing::Drawing2D::PixelOffsetMode::Half;
+	graphics->DrawImage(sprite, destino, origen, GraphicsUnit::Pixel);
+}
+
+void Planta::mover_planta(int ancho_ventana, int alto_ventana)
+{
+	x = x + dx;
+	y = y + dy;
+
+	if (x < 0)
+	{
+		x = 0;
+		direccion = 3 - direccion;
+		aplicar_direccion();
+	}
+
+	if (x + ancho * escala > ancho_ventana)
+	{
+		x = ancho_ventana - ancho * escala;
+		direccion = 3 - direccion;
+		aplicar_direccion();
+	}
+
+	if (y < 0)
+	{
+		y = 0;
+		direccion = 3 - direccion;
+		aplicar_direccion();
+	}
+
+	if (y + alto * escala > alto_ventana)
+	{
+		y = alto_ventana - alto * escala;
+		direccion = 3 - direccion;
+		aplicar_direccion();
+	}
+
+	ticks_cambio = ticks_cambio - 1;
+
+	if (ticks_cambio <= 0)
+	{
+		elegir_direccion();
+	}
+
+	contador = contador + 1;
+
+	if (contador > 5)
+	{
+		contador = 0;
+		indice_columnas = indice_columnas + 1;
+
+		if (indice_columnas > 2)
+		{
+			indice_columnas = 0;
+		}
+	}
+}
+
+Rectangle Planta::area_colision()
+{
+	return Rectangle();
+}
+
