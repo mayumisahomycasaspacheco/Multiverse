@@ -139,6 +139,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Form_Game1.cpp" />
+    <ClCompile Include="Form_Game2.cpp" />
     <ClCompile Include="Form_Menu.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -146,15 +147,22 @@
     <ClInclude Include="Form_Game1.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="Form_Game2.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="Form_Menu.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="Ninja.h" />
     <ClInclude Include="Shuriken.h" />
+    <ClInclude Include="Zombie.h" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Form_Game1.resx">
       <DependentUpon>Form_Game1.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form_Game2.resx">
+      <DependentUpon>Form_Game2.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Form_Menu.resx">
       <DependentUpon>Form_Menu.h</DependentUpon>

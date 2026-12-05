@@ -88,6 +88,7 @@ namespace Multiverse {
 		   void InitializeComponent(void)
 		   {
 			   this->components = (gcnew System::ComponentModel::Container());
+			   System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(Form_Game1::typeid));
 			   this->timer1 = (gcnew System::Windows::Forms::Timer(this->components));
 			   this->button1 = (gcnew System::Windows::Forms::Button());
 			   this->SuspendLayout();
@@ -114,6 +115,8 @@ namespace Multiverse {
 			   // 
 			   this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			   this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			   this->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"$this.BackgroundImage")));
+			   this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			   this->ClientSize = System::Drawing::Size(882, 553);
 			   this->Controls->Add(this->button1);
 			   this->DoubleBuffered = true;
