@@ -25,6 +25,10 @@ public:
 	void dibujar_zombie(Graphics^ graphics);
 	void mover_zombie(int ancho_ventana, int alto_ventana);
 	void cambiar_direccion(Direccion cambiar_direccion);
+	void regresar_inicio();
+	void deshacer_movimiento();
+
+	Rectangle area_colision();
 };
 
 Zombie::Zombie()
@@ -100,4 +104,69 @@ void Zombie::cambiar_direccion(Direccion nueva_direccion)
 		dx = 0;
 		dy = 0;
 	}
+}
+
+void Zombie::mover_zombie(int ancho_ventana, int alto_ventana)
+{
+	x = x + dx;
+	y = y + dy;
+
+	if (x < 0)
+	{
+		x = 0;
+	}
+
+	if (x + ancho * escala > ancho_ventana)
+	{
+		x = ancho_ventana - ancho * escala;
+	}
+
+	if (y < 0)
+	{
+		y = 0;
+	}
+
+	if (y + alto * escala > alto_ventana)
+	{
+		y = alto_ventana - alto * escala;
+	}
+
+	if (dx != 0 || dy != 0)
+	{
+		contador = contador + 1;
+
+		if (contador > 5)
+		{
+			contador = 0;
+
+			indice_columnas = indice_columnas + 1;
+
+			if (indice_columnas > 2)
+			{
+				indice_columnas = 0;
+			}
+		}
+	}
+
+	else
+	{
+		contador = 0;
+		indice_columnas = 0;
+	}
+}
+
+void Zombie::regresar_inicio()
+{
+	x = 200;
+	y = 300;
+	dx = 0;
+	dy = 0;
+	direccion = Direccion::Ninguna;
+	indice_columnas = 0;
+	contador = 0;
+}
+
+Rectangle Zombie::area_colision()
+{
+	return Rectangle(x + 4, y + 4, ancho * escala - 8, alto * escala - 8);
 }
