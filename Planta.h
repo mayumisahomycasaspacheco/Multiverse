@@ -156,6 +156,6 @@ void Planta::mover_planta(int ancho_ventana, int alto_ventana)
 
 Rectangle Planta::area_colision()
 {
-	return Rectangle();
+	return Rectangle(x + 4, y + 4, ancho * escala - 8, alto * escala - 8);
 }
 

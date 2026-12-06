@@ -154,6 +154,7 @@
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="Ninja.h" />
+    <ClInclude Include="Planta.h" />
     <ClInclude Include="Shuriken.h" />
     <ClInclude Include="Zombie.h" />
   </ItemGroup>
