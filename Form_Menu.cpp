@@ -1,4 +1,5 @@
 #include "Form_Menu.h"
+#include "Form_Game2.h"
 
 using namespace System;
 using namespace System::Windows::Forms;

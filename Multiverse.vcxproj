@@ -144,6 +144,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Controladora.h" />
+    <ClInclude Include="Controladora2.h" />
+    <ClInclude Include="Direccion.h" />
     <ClInclude Include="Ficha.h" />
     <ClInclude Include="Form_Game1.h">
       <FileType>CppForm</FileType>

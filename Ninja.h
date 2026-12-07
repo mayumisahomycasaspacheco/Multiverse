@@ -2,7 +2,7 @@
 using namespace System;
 using namespace System::Drawing;
 
-enum class Direccion {Ninguna, Arriba, Abajo, Izquierda, Derecha};
+#include "Direccion.h"
 
 ref class Ninja
 {

@@ -34,7 +34,7 @@ Planta::Planta(int ancho_ventana, int alto_ventana, Random^ azar, Bitmap^ sprite
 {
 	this->sprite = sprite;
 	this->azar = azar;
-	escala = 1;
+	escala = 3;
 	ancho = sprite->Width / 3;
 	alto = sprite->Height / 4;
 	velocidad = azar->Next(2, 5);

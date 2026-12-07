@@ -2,7 +2,7 @@
 using namespace System;
 using namespace System::Drawing;
 
-enum class Direccion {Ninguna, Arriba, Abajo, Izquierda, Derecha};
+#include "Direccion.h"
 
 ref class Zombie
 {
@@ -26,7 +26,6 @@ public:
 	void mover_zombie(int ancho_ventana, int alto_ventana);
 	void cambiar_direccion(Direccion cambiar_direccion);
 	void regresar_inicio();
-	void deshacer_movimiento();
 
 	Rectangle area_colision();
 };
@@ -37,7 +36,7 @@ Zombie::Zombie()
 	y = 300;
 	dx = 0;
 	dy = 0;
-	escala = 1;
+	escala = 3;
 	velocidad = 8;
 	indice_filas = 0;
 	indice_columnas = 0;

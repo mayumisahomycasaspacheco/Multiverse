@@ -153,18 +153,18 @@ void Controladora::dibujar(Graphics^ graphics)
 	ninja->dibujar_ninja(graphics);
 
 	System::Drawing::Font^ fuente = gcnew System::Drawing::Font("Arial", 14);
-	graphics->DrawString("Vidas: " + vidas + "     Tiempo: " + segundos_restantes, fuente, Brushes::Black, 10, 10);
+	graphics->DrawString("Lives: " + vidas + "     Time: " + segundos_restantes, fuente, Brushes::Black, 10, 10);
 
 	if (estado == 1)
 	{
 		System::Drawing::Font^ fuente_grande = gcnew System::Drawing::Font("Arial", 40);
-		graphics->DrawString("GANASTE", fuente_grande, Brushes::Green, 150, 150);
+		graphics->DrawString("YOU WIN", fuente_grande, Brushes::Green, 150, 150);
 	}
 
 	else if (estado == 2)
 	{
 		System::Drawing::Font^ fuente_grande = gcnew System::Drawing::Font("Arial", 40);
-		graphics->DrawString("PERDISTE", fuente_grande, Brushes::Red, 150, 150);
+		graphics->DrawString("YOU LOST", fuente_grande, Brushes::Red, 150, 150);
 	}
 }
 

@@ -7,7 +7,7 @@ using namespace System;
 using namespace System::Drawing;
 using namespace System::Collections::Generic;
 
-ref class Controladora
+ref class Controladora2
 {
 private:
 	Zombie^ zombie;
@@ -33,8 +33,8 @@ private:
 
 	int contador_ficha;
 public:
-	Controladora(int ancho_ventana, int alto_ventana);
-	~Controladora();
+	Controladora2(int ancho_ventana, int alto_ventana);
+	~Controladora2();
 
 	void direccion_zombie(Direccion nueva_direccion);
 	void mover();
@@ -44,7 +44,7 @@ public:
 	bool juego_terminado();
 };
 
-Controladora::Controladora(int ancho_ventana, int alto_ventana)
+Controladora2::Controladora2(int ancho_ventana, int alto_ventana)
 {
 	this->ancho_ventana = ancho_ventana;
 	this->alto_ventana = alto_ventana;
@@ -78,19 +78,19 @@ Controladora::Controladora(int ancho_ventana, int alto_ventana)
 	segundos_inmune = 0;
 }
 
-Controladora::~Controladora()
+Controladora2::~Controladora2()
 {
 	delete fondo;
 	delete sprite_planta;
 	delete zombie;
 }
 
-void Controladora::direccion_zombie(Direccion nueva_direccion)
+void Controladora2::direccion_zombie(Direccion nueva_direccion)
 {
 	zombie->cambiar_direccion(nueva_direccion);
 }
 
-void Controladora::mover()
+void Controladora2::mover()
 {
 	if (estado != 0)
 	{
@@ -128,7 +128,7 @@ void Controladora::mover()
 	}
 }
 
-void Controladora::revisar_colisiones()
+void Controladora2::revisar_colisiones()
 {
 	if (estado != 0)
 	{
@@ -175,12 +175,14 @@ void Controladora::revisar_colisiones()
 	}
 }
 
-void Controladora::dibujar(Graphics^ graphics)
+void Controladora2::dibujar(Graphics^ graphics)
 {
+	graphics->InterpolationMode = System::Drawing::Drawing2D::InterpolationMode::NearestNeighbor;
+	graphics->PixelOffsetMode = System::Drawing::Drawing2D::PixelOffsetMode::Half;
 	graphics->DrawImage(fondo, 0, 0, ancho_ventana, alto_ventana);
 
 	graphics->FillRectangle(gcnew SolidBrush(Color::FromArgb(110, 80, 200, 90)), meta);
-	graphics->DrawString("Meta", gcnew System::Drawing::Font("Arial", 12), Brushes::Black, meta.X + 6, 10);
+	graphics->DrawString("GOAL", gcnew System::Drawing::Font("Arial", 12), Brushes::Black, (float)(meta.X + 6), 10.0f);
 
 	for (int i = 0; i < plantas->Count; i++)
 	{
@@ -201,11 +203,11 @@ void Controladora::dibujar(Graphics^ graphics)
 	}
 
 	System::Drawing::Font^ fuente = gcnew System::Drawing::Font("Arial", 14);
-	String^ texto = "Vidas: " + vidas;
+	String^ texto = "Lives: " + vidas;
 
 	if (inmune)
 	{
-		texto = texto + "   Inmune: " + segundos_inmune;
+		texto = texto + "       Inmune: " + segundos_inmune;
 	}
 
 	graphics->DrawString(texto, fuente, Brushes::Black, 10, 10);
@@ -213,17 +215,17 @@ void Controladora::dibujar(Graphics^ graphics)
 	if (estado == 1)
 	{
 		System::Drawing::Font^ fuente_grande = gcnew System::Drawing::Font("Arial", 40);
-		graphics->DrawString("Ganaste", fuente_grande, Brushes::Green, 150, 150);
+		graphics->DrawString("YOU WIN", fuente_grande, Brushes::Green, 150, 150);
 	}
 
 	else if (estado == 2)
 	{
 		System::Drawing::Font^ fuente_grande = gcnew System::Drawing::Font("Arial", 40);
-		graphics->DrawString("PERDISTE", fuente_grande, Brushes::Red, 150, 150);
+		graphics->DrawString("YOU LOST", fuente_grande, Brushes::Red, 150, 150);
 	}
 }
 
-bool Controladora::juego_terminado()
+bool Controladora2::juego_terminado()
 {
 	return estado != 0;
 }
