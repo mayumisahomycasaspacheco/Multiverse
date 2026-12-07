@@ -41,7 +41,7 @@ public:
 	void revisar_colisiones();
 	void dibujar(Graphics^ graphics);
 
-	bool juego_terminado;
+	bool juego_terminado();
 };
 
 Controladora::Controladora(int ancho_ventana, int alto_ventana)
@@ -128,3 +128,102 @@ void Controladora::mover()
 	}
 }
 
+void Controladora::revisar_colisiones()
+{
+	if (estado != 0)
+	{
+		return;
+	}
+
+	if (!inmune)
+	{
+		for (int i = 0; i < plantas->Count; i++)
+		{
+			if (zombie->area_colision().IntersectsWith(plantas[i]->area_colision()))
+			{
+				vidas = vidas - 1;
+				zombie->regresar_inicio();
+
+				if (vidas <= 0)
+				{
+					vidas = 0;
+					estado = 2;
+					return;
+				}
+
+				break;
+			}
+		}
+	}
+
+	if (ficha != nullptr)
+	{
+		if (zombie->area_colision().IntersectsWith(ficha->area_colision()))
+		{
+			ficha = nullptr;
+
+			inmune = true;
+			tiempo_inmunidad = azar->Next(10, 16);
+			segundos_inmune = tiempo_inmunidad;
+			inicio_inmunidad = DateTime::Now;
+		}
+	}
+
+	if (zombie->area_colision().IntersectsWith(meta))
+	{
+		estado = 1;
+	}
+}
+
+void Controladora::dibujar(Graphics^ graphics)
+{
+	graphics->DrawImage(fondo, 0, 0, ancho_ventana, alto_ventana);
+
+	graphics->FillRectangle(gcnew SolidBrush(Color::FromArgb(110, 80, 200, 90)), meta);
+	graphics->DrawString("Meta", gcnew System::Drawing::Font("Arial", 12), Brushes::Black, meta.X + 6, 10);
+
+	for (int i = 0; i < plantas->Count; i++)
+	{
+		plantas[i]->dibujar_planta(graphics);
+	}
+
+	if (ficha != nullptr)
+	{
+		ficha->dibujar_ficha(graphics);
+	}
+
+	zombie->dibujar_zombie(graphics);
+
+	if (inmune)
+	{
+		Rectangle area = zombie->area_colision();
+		graphics->DrawEllipse(gcnew Pen(Color::Cyan, 3), area.X - 8, area.Y - 8, area.Width + 16, area.Height + 16);
+	}
+
+	System::Drawing::Font^ fuente = gcnew System::Drawing::Font("Arial", 14);
+	String^ texto = "Vidas: " + vidas;
+
+	if (inmune)
+	{
+		texto = texto + "   Inmune: " + segundos_inmune;
+	}
+
+	graphics->DrawString(texto, fuente, Brushes::Black, 10, 10);
+
+	if (estado == 1)
+	{
+		System::Drawing::Font^ fuente_grande = gcnew System::Drawing::Font("Arial", 40);
+		graphics->DrawString("Ganaste", fuente_grande, Brushes::Green, 150, 150);
+	}
+
+	else if (estado == 2)
+	{
+		System::Drawing::Font^ fuente_grande = gcnew System::Drawing::Font("Arial", 40);
+		graphics->DrawString("PERDISTE", fuente_grande, Brushes::Red, 150, 150);
+	}
+}
+
+bool Controladora::juego_terminado()
+{
+	return estado != 0;
+}
