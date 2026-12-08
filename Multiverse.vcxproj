@@ -156,8 +156,10 @@
     <ClInclude Include="Form_Menu.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="Jugador.h" />
     <ClInclude Include="Ninja.h" />
     <ClInclude Include="Planta.h" />
+    <ClInclude Include="Pokemon.h" />
     <ClInclude Include="Shuriken.h" />
     <ClInclude Include="Zombie.h" />
   </ItemGroup>

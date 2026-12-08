@@ -109,3 +109,87 @@ void Pokemon::dibujar_pokemon(Graphics^ graphics)
 	graphics->PixelOffsetMode = System::Drawing::Drawing2D::PixelOffsetMode::Half;
 	graphics->DrawImage(sprite, destino, origen, GraphicsUnit::Pixel);
 }
+
+void Pokemon::mover_pokemon(int ancho_ventana, int alto_ventana)
+{
+	if (capturado)
+	{
+		return;
+	}
+
+	x = x + dx;
+	y = y + dy;
+
+	if (x < 0)
+	{
+		x = 0;
+		direccion = 3 - direccion;
+		aplicar_direccion();
+	}
+
+	if (x + ancho * escala > ancho_ventana)
+	{
+		x = ancho_ventana - ancho * escala;
+		direccion = 3 - direccion;
+		aplicar_direccion();
+	}
+
+	if (y < 0)
+	{
+		y = 0;
+		direccion = 3 - direccion;
+		aplicar_direccion();
+	}
+
+	if (y + alto * escala > alto_ventana)
+	{
+		y = alto_ventana - alto * escala;
+		direccion = 3 - direccion;
+		aplicar_direccion();
+	}
+
+	ticks_cambio = ticks_cambio - 1;
+
+	if (ticks_cambio <= 0)
+	{
+		elegir_direccion();
+	}
+
+	contador = contador + 1;
+
+	if (contador >= 6)
+	{
+		contador = 0;
+		indice_columnas = indice_columnas + 1;
+
+		if (indice_columnas > 3)
+		{
+			indice_columnas = 0;
+		}
+	}
+}
+
+void Pokemon::capturar()
+{
+	capturado = true;
+}
+
+void Pokemon::reaparecer(int ancho_ventana, int alto_ventana)
+{
+	capturado = false;
+
+	x = azar->Next(0, ancho_ventana - ancho * escala);
+	y = azar->Next(0, alto_ventana - alto * escala);
+
+	elegir_direccion();
+}
+
+bool Pokemon::esta_capturado()
+{
+	return capturado;
+}
+
+Rectangle Pokemon::area_colision()
+{
+	return Rectangle(x + 4, y + 4, ancho * escala - 8, alto * escala - 8);
+}
