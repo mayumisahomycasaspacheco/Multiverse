@@ -118,6 +118,66 @@ void Jugador::cambiar_direccion(Direccion nueva_direccion)
 	}
 }
 
+void Jugador::mover_jugador(int ancho_ventana, int alto_ventana)
+{
+	x = x + dx;
+	y = y + dy;
+
+	if (x < 0)
+	{
+		x = 0;
+	}
+
+	if (x + ancho * escala > ancho_ventana)
+	{
+		x = ancho_ventana - ancho * escala;
+	}
+
+	if (y < 0)
+	{
+		y = 0;
+	}
+
+	if (y + alto * escala > alto_ventana)
+	{
+		y = alto_ventana - alto * escala;
+	}
+
+	if (dx != 0 || dy != 0)
+	{
+		contador = contador + 1;
+
+		if (contador >= 5)
+		{
+			contador = 0;
+
+			indice_columnas = indice_columnas + 1;
+
+			if (indice_columnas > 3)
+			{
+				indice_columnas = 0;
+			}
+		}
+	}
+
+	else
+	{
+		contador = 0;
+		indice_columnas = 0;
+	}
+}
+
+void Jugador::regresar_inicio()
+{
+	x = x_inicial;
+	y = y_inicial;
+	dx = 0;
+	dy = 0;
+	direccion = Direccion::Ninguna;
+	indice_columnas = 0;
+	contador = 0;
+}
+
 Direccion Jugador::direccion_mirando()
 {
 	return mirando;
