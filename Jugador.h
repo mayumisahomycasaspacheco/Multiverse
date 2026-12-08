@@ -65,6 +65,59 @@ void Jugador::cargar_jugador(String^ ruta_sprite_jugador)
 	alto = sprite_jugador->Height / 4;
 }
 
+void Jugador::dibujar_jugador(Graphics^ graphics)
+{
+	Rectangle origen = Rectangle(indice_columnas * ancho, indice_filas * alto, ancho, alto);
+	Rectangle destino = Rectangle(x, y, ancho * escala, alto * escala);
+
+	graphics->InterpolationMode = System::Drawing::Drawing2D::InterpolationMode::NearestNeighbor;
+	graphics->PixelOffsetMode = System::Drawing::Drawing2D::PixelOffsetMode::Half;
+	graphics->DrawImage(sprite_jugador, destino, origen, GraphicsUnit::Pixel);
+}
+
+void Jugador::cambiar_direccion(Direccion nueva_direccion)
+{
+	direccion = nueva_direccion;
+
+	if (direccion == Direccion::Arriba)
+	{
+		dx = 0;
+		dy = -velocidad;
+		indice_filas = 3;
+		mirando = direccion;
+	}
+
+	else if (direccion == Direccion::Abajo)
+	{
+		dx = 0;
+		dy = velocidad;
+		indice_filas = 0;
+		mirando = direccion;
+	}
+
+	else if (direccion == Direccion::Izquierda)
+	{
+		dx = -velocidad;
+		dy = 0;
+		indice_filas = 1;
+		mirando = direccion;
+	}
+
+	else if (direccion == Direccion::Derecha)
+	{
+		dx = velocidad;
+		dy = 0;
+		indice_filas = 2;
+		mirando = direccion;
+	}
+
+	else
+	{
+		dx = 0;
+		dy = 0;
+	}
+}
+
 Direccion Jugador::direccion_mirando()
 {
 	return mirando;
@@ -78,4 +131,9 @@ int Jugador::centro_x()
 int Jugador::centro_y()
 {
 	return y + (alto * escala) / 2;
+}
+
+Rectangle Jugador::area_colision()
+{
+	return Rectangle(x + 4, y + 4, ancho * escala - 8, alto * escala - 8);
 }
