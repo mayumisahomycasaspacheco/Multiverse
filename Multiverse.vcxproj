@@ -176,6 +176,9 @@
     <EmbeddedResource Include="Form_Game2.resx">
       <DependentUpon>Form_Game2.h</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Form_Game3.resx">
+      <DependentUpon>Form_Game3.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Form_Menu.resx">
       <DependentUpon>Form_Menu.h</DependentUpon>
     </EmbeddedResource>

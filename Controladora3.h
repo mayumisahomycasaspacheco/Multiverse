@@ -35,16 +35,10 @@ public:
 	Controladora3(int ancho_ventana, int alto_ventana);
 	~Controladora3();
 
-	void direccion_jugador(Direccion nueva_direccion);
-	void lanzar_pokeball();
-	void mover();
-	void revisar_colisiones();
 	void dibujar(Graphics^ graphics);
 
-	bool juego_terminado();
 private:
-	void quitar_pokeball();
-	void perder_vida();
+
 };
 
 Controladora3::Controladora3(int ancho_ventana, int alto_ventana)
@@ -72,4 +66,29 @@ Controladora3::Controladora3(int ancho_ventana, int alto_ventana)
 
 	capturas = 0;
 	estado = 0;
+}
+
+Controladora3::~Controladora3()
+{
+	delete pokeball;
+	delete jugador;
+	delete pokemon;
+
+	delete fondo;
+}
+
+void Controladora3::dibujar(Graphics^ graphics)
+{
+	graphics->InterpolationMode = System::Drawing::Drawing2D::InterpolationMode::NearestNeighbor;
+	graphics->PixelOffsetMode = System::Drawing::Drawing2D::PixelOffsetMode::Half;
+	graphics->DrawImage(fondo, 0, 0, ancho_ventana, alto_ventana);
+
+	pokemon->dibujar_pokemon(graphics);
+
+	if (pokeball != nullptr)
+	{
+		pokeball->dibujar_pokeball(graphics);
+	}
+
+	jugador->dibujar_jugador(graphics);
 }

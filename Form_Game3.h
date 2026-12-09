@@ -1,4 +1,5 @@
 #pragma once
+#include "Controladora3.h"
 
 namespace Multiverse {
 
@@ -18,9 +19,15 @@ namespace Multiverse {
 		Form_Game3(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: agregar código de constructor aquí
-			//
+			
+			controladora = gcnew Controladora3(this->ClientSize.Width, this->ClientSize.Height);
+
+			tecla_arriba = false;
+			tecla_abajo = false;
+			tecla_izquierda = false;
+			tecla_derecha = false;
+
+			timer1->Start();
 		}
 
 	protected:
@@ -33,13 +40,22 @@ namespace Multiverse {
 			{
 				delete components;
 			}
+
+			delete controladora;
 		}
 
 	private:
 		/// <summary>
 		/// Variable del diseñador necesaria.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		Controladora3^ controladora;
+	
+	private: System::Windows::Forms::Timer^ timer1;
+	private: System::Windows::Forms::Button^ button1;
+	private: System::ComponentModel::IContainer^ components;
+
+		   bool tecla_arriba, tecla_abajo, tecla_izquierda, tecla_derecha;
+
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
@@ -48,12 +64,43 @@ namespace Multiverse {
 		/// </summary>
 		void InitializeComponent(void)
 		{
-			this->components = gcnew System::ComponentModel::Container();
-			this->Size = System::Drawing::Size(300,300);
-			this->Text = L"Form_Game3";
-			this->Padding = System::Windows::Forms::Padding(0);
+			this->components = (gcnew System::ComponentModel::Container());
+			this->timer1 = (gcnew System::Windows::Forms::Timer(this->components));
+			this->button1 = (gcnew System::Windows::Forms::Button());
+			this->SuspendLayout();
+			// 
+			// timer1
+			// 
+			this->timer1->Enabled = true;
+			this->timer1->Interval = 30;
+			// 
+			// button1
+			// 
+			this->button1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 16.2F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->button1->Location = System::Drawing::Point(478, 506);
+			this->button1->Name = L"button1";
+			this->button1->Size = System::Drawing::Size(145, 46);
+			this->button1->TabIndex = 0;
+			this->button1->Text = L"Back";
+			this->button1->UseVisualStyleBackColor = true;
+			// 
+			// Form_Game3
+			// 
+			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			this->ClientSize = System::Drawing::Size(1006, 585);
+			this->Controls->Add(this->button1);
+			this->Name = L"Form_Game3";
+			this->Text = L"Form_Game3";
+			this->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &Form_Game3::Form_Game3_Paint);
+			this->ResumeLayout(false);
+
 		}
 #pragma endregion
+	private: System::Void Form_Game3_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) 
+	{
+		controladora->dibujar(e->Graphics);
+	}
 	};
 }
