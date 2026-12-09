@@ -1,0 +1,75 @@
+#pragma once
+#include "Jugador.h"
+#include "Pokemon.h"
+#include "Pokeball.h"
+
+using namespace System;
+using namespace System::Drawing;
+using namespace System::Collections::Generic;
+
+ref class Controladora3
+{
+private:
+	Jugador^ jugador;
+	Pokemon^ pokemon;
+	Pokeball^ pokeball;
+
+	Bitmap^ fondo;
+	Bitmap^ sprite_pokemon;
+
+	Random^ azar;
+
+	int ancho_ventana;
+	int alto_ventana;
+
+	int x_inicial;
+	int y_inicial;
+	int vidas;
+	int tiempo_total;
+	int segundos_restantes;
+	DateTime inicio;
+
+	int capturas;
+	int estado;
+public:
+	Controladora3(int ancho_ventana, int alto_ventana);
+	~Controladora3();
+
+	void direccion_jugador(Direccion nueva_direccion);
+	void lanzar_pokeball();
+	void mover();
+	void revisar_colisiones();
+	void dibujar(Graphics^ graphics);
+
+	bool juego_terminado();
+private:
+	void quitar_pokeball();
+	void perder_vida();
+};
+
+Controladora3::Controladora3(int ancho_ventana, int alto_ventana)
+{
+	this->ancho_ventana = ancho_ventana;
+	this->alto_ventana = alto_ventana;
+
+	x_inicial = 200;
+	y_inicial = 300;
+	vidas = 10;
+	tiempo_total = 20;
+
+	fondo = gcnew Bitmap("sprites/Sprite-0003.png");
+	sprite_pokemon = gcnew Bitmap("sprites/Sprite-0007.png");
+
+	azar = gcnew Random();
+
+	jugador = gcnew Jugador(x_inicial, y_inicial);
+	jugador->cargar_jugador("sprites/Sprite-0006.png");
+	pokemon = gcnew Pokemon(ancho_ventana, alto_ventana, azar, sprite_pokemon);
+	pokeball = nullptr;
+
+	segundos_restantes = tiempo_total;
+	inicio = DateTime::Now;
+
+	capturas = 0;
+	estado = 0;
+}

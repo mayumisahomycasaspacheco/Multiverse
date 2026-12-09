@@ -2,6 +2,7 @@
 using namespace System;
 using namespace System::Drawing;
 
+//El pikachu: se mueve solo y al azar por toda la ventana
 ref class Pokemon
 {
 private:
@@ -18,9 +19,6 @@ private:
 	bool capturado;
 	Bitmap^ sprite;
 	Random^ azar;
-
-	void elegir_direccion();
-	void aplicar_direccion();
 public:
 	Pokemon(int ancho_ventana, int alto_ventana, Random^ azar, Bitmap^ sprite);
 	~Pokemon();
@@ -32,6 +30,9 @@ public:
 	bool esta_capturado();
 
 	Rectangle area_colision();
+private:
+	void elegir_direccion();
+	void aplicar_direccion();
 };
 
 Pokemon::Pokemon(int ancho_ventana, int alto_ventana, Random^ azar, Bitmap^ sprite)
@@ -39,8 +40,8 @@ Pokemon::Pokemon(int ancho_ventana, int alto_ventana, Random^ azar, Bitmap^ spri
 	this->sprite = sprite;
 	this->azar = azar;
 	escala = 3;
-	ancho = sprite->Width / 4;
-	alto = sprite->Height / 4;
+	ancho = sprite->Width / 3;
+	alto = sprite->Height / 6;
 	velocidad = azar->Next(3, 6);
 	indice_columnas = 0;
 	contador = 0;
@@ -162,7 +163,7 @@ void Pokemon::mover_pokemon(int ancho_ventana, int alto_ventana)
 		contador = 0;
 		indice_columnas = indice_columnas + 1;
 
-		if (indice_columnas > 3)
+		if (indice_columnas > 2)
 		{
 			indice_columnas = 0;
 		}

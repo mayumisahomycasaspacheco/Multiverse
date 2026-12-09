@@ -4,6 +4,7 @@ using namespace System::Drawing;
 
 #include "Direccion.h"
 
+//La pokeball que lanza el jugador
 ref class Pokeball
 {
 private:
@@ -12,7 +13,7 @@ private:
 	int ancho, alto;
 	int escala;
 	int velocidad;
-	int estado;
+	int estado;			//0 = volando, 1 = atrapando al pokemon
 	int ticks_captura;
 	int cuadro;
 	int contador;
@@ -36,7 +37,7 @@ Pokeball::Pokeball(int centro_x, int centro_y, Direccion direccion, Bitmap^ spri
 	this->sprite = sprite;
 	escala = 2;
 	ancho = sprite->Width / 3;
-	alto = sprite->Height;
+	alto = sprite->Height / 6;	//la pokeball usa las filas 4 (volando) y 5 (atrapando)
 	velocidad = 16;
 	estado = 0;
 	ticks_captura = 0;
@@ -78,7 +79,14 @@ Pokeball::~Pokeball()
 
 void Pokeball::dibujar_pokeball(Graphics^ graphics)
 {
-	Rectangle origen = Rectangle(cuadro * ancho, 0, ancho, alto);
+	int fila = 4;
+
+	if (estado == 1)
+	{
+		fila = 5;
+	}
+
+	Rectangle origen = Rectangle(cuadro * ancho, fila * alto, ancho, alto);
 	Rectangle destino = Rectangle(x, y, ancho * escala, alto * escala);
 
 	graphics->InterpolationMode = System::Drawing::Drawing2D::InterpolationMode::NearestNeighbor;

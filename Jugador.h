@@ -61,7 +61,7 @@ Jugador::~Jugador()
 void Jugador::cargar_jugador(String^ ruta_sprite_jugador)
 {
 	sprite_jugador = gcnew Bitmap(ruta_sprite_jugador);
-	ancho = sprite_jugador->Width / 4;
+	ancho = sprite_jugador->Width / 3;
 	alto = sprite_jugador->Height / 4;
 }
 
@@ -153,7 +153,7 @@ void Jugador::mover_jugador(int ancho_ventana, int alto_ventana)
 
 			indice_columnas = indice_columnas + 1;
 
-			if (indice_columnas > 3)
+			if (indice_columnas > 2)
 			{
 				indice_columnas = 0;
 			}

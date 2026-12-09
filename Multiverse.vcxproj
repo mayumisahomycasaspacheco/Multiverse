@@ -140,11 +140,13 @@
   <ItemGroup>
     <ClCompile Include="Form_Game1.cpp" />
     <ClCompile Include="Form_Game2.cpp" />
+    <ClCompile Include="Form_Game3.cpp" />
     <ClCompile Include="Form_Menu.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Controladora.h" />
     <ClInclude Include="Controladora2.h" />
+    <ClInclude Include="Controladora3.h" />
     <ClInclude Include="Direccion.h" />
     <ClInclude Include="Ficha.h" />
     <ClInclude Include="Form_Game1.h">
@@ -153,12 +155,16 @@
     <ClInclude Include="Form_Game2.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="Form_Game3.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="Form_Menu.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="Jugador.h" />
     <ClInclude Include="Ninja.h" />
     <ClInclude Include="Planta.h" />
+    <ClInclude Include="Pokeball.h" />
     <ClInclude Include="Pokemon.h" />
     <ClInclude Include="Shuriken.h" />
     <ClInclude Include="Zombie.h" />
