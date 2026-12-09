@@ -84,6 +84,8 @@ namespace Multiverse {
 			this->button1->TabIndex = 0;
 			this->button1->Text = L"Back";
 			this->button1->UseVisualStyleBackColor = true;
+			this->button1->Click += gcnew System::EventHandler(this, &Form_Game3::button1_Click);
+			this->button1->PreviewKeyDown += gcnew System::Windows::Forms::PreviewKeyDownEventHandler(this, &Form_Game3::button1_PreviewKeyDown);
 			// 
 			// Form_Game3
 			// 
@@ -94,13 +96,100 @@ namespace Multiverse {
 			this->Name = L"Form_Game3";
 			this->Text = L"Form_Game3";
 			this->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &Form_Game3::Form_Game3_Paint);
+			this->KeyDown += gcnew System::Windows::Forms::KeyEventHandler(this, &Form_Game3::Form_Game3_KeyDown);
+			this->KeyUp += gcnew System::Windows::Forms::KeyEventHandler(this, &Form_Game3::Form_Game3_KeyUp);
 			this->ResumeLayout(false);
 
 		}
 #pragma endregion
+	private:
+		void actualizar_direccion()
+		{
+			if (tecla_izquierda)
+			{
+				controladora->direccion_jugador(Direccion::Izquierda);
+			}
+
+			else if (tecla_derecha)
+			{
+				controladora->direccion_jugador(Direccion::Derecha);
+			}
+
+			else if (tecla_arriba)
+			{
+				controladora->direccion_jugador(Direccion::Arriba);
+			}
+
+			else if (tecla_abajo)
+			{
+				controladora->direccion_jugador(Direccion::Abajo);
+			}
+
+			else
+			{
+				controladora->direccion_jugador(Direccion::Ninguna);
+			}
+		}
 	private: System::Void Form_Game3_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) 
 	{
 		controladora->dibujar(e->Graphics);
 	}
-	};
+	private: System::Void Form_Game3_KeyDown(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) 
+	{
+		if (e->KeyCode == Keys::Up)
+		{
+			tecla_arriba = true;
+		}
+
+		else if (e->KeyCode == Keys::Down)
+		{
+			tecla_abajo = true;
+		}
+
+		else if (e->KeyCode == Keys::Left)
+		{
+			tecla_izquierda = true;
+		}
+
+		else if (e->KeyCode == Keys::Right)
+		{
+			tecla_derecha = true;
+		}
+
+		else if (e->KeyCode == Keys::Space)
+		{
+			e->Handled = true;
+		}
+	}
+	private: System::Void Form_Game3_KeyUp(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) 
+	{
+		if (e->KeyCode == Keys::Up)
+		{
+			tecla_arriba = false;
+		}
+
+		else if (e->KeyCode == Keys::Down)
+		{
+			tecla_abajo = false;
+		}
+
+		else if (e->KeyCode == Keys::Left)
+		{
+			tecla_izquierda = false;
+		}
+
+		else if (e->KeyCode == Keys::Right)
+		{
+			tecla_derecha = false;
+		}
+	}
+private: System::Void button1_PreviewKeyDown(System::Object^ sender, System::Windows::Forms::PreviewKeyDownEventArgs^ e) 
+{
+	e->IsInputKey = true;
+}
+private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) 
+{
+	this->Close();
+}
+};
 }
