@@ -5,13 +5,13 @@ A pixel-art collection of frantic minigames: dodge spinning shurikens as a ninja
 
 ## How to run it
 1. Go to the Releases section of this repository.
-2. Download `Multiverse_Juego.zip`.
+2. Download `Multiverse_Juego.zip` (For week 7) or Download `Multiverse_Terra.zip` (For week 8)
 3. Right-click it and choose **Extract All...** (don't run the .exe from inside the zip).
 4. Open the extracted folder and run `Multiverse.exe`.
 
 ## Features
 - **Main menu:** Play Ninja, Play Zombie and Exit buttons.
-- **Two minigames:** each one with its own rules, sprites and goal.
+- **Three minigames:** each one with its own rules, sprites and goal.
 - **Animated characters:** walking animations in all four directions, plus spinning shurikens.
 - **Lives and timers:** lose a life when you get hit, and win by meeting each game's goal.
 
@@ -33,6 +33,16 @@ A pixel-art collection of frantic minigames: dodge spinning shurikens as a ninja
 - Grab the **golden token** to become **immune** to the plants for 10 to 15 seconds.
 
 ![Multiverse](https://cdn.hackclub.com/01a24ef4-a45b-7d7c-ae4f-b054e6b95840/captura_de_pantalla_2026-12-06_234002.png)
+
+### Pokemon
+- A wild Pokemon wanders around the screen at random.
+- Press **Space** to throw a Pokeball in the direction you are facing (one at a time).
+- If the Pokeball hits the Pokemon, it gets **caught** inside it. After a moment the ball opens and the Pokemon appears somewhere else.
+- If the Pokeball leaves the screen without hitting anything, you lose a life and go back to the starting point.
+- You have **5 lives**.
+- Survive for **20 seconds** to win. Your catches are counted on screen.
+
+![Multiverse](https://cdn.hackclub.com/01a29620-6ad2-78c6-9c20-8c13c00ce945/captura_de_pantalla_2026-12-20_200329.png)
 
 ## How to play
 - Move the character with the **← ↑ → ↓** arrow keys.
