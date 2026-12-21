@@ -1,6 +1,7 @@
 #pragma once
 #include "Form_Game1.h"
 #include "Form_Game2.h"
+#include "Form_Game3.h"
 
 namespace Multiverse {
 
@@ -38,6 +39,7 @@ namespace Multiverse {
 	private: System::Windows::Forms::Button^ button2;
 	private: System::Windows::Forms::Button^ button3;
 	private: System::Windows::Forms::Label^ label2;
+	private: System::Windows::Forms::Button^ button4;
 	protected:
 
 	private:
@@ -59,6 +61,7 @@ namespace Multiverse {
 			this->button2 = (gcnew System::Windows::Forms::Button());
 			this->button3 = (gcnew System::Windows::Forms::Button());
 			this->label2 = (gcnew System::Windows::Forms::Label());
+			this->button4 = (gcnew System::Windows::Forms::Button());
 			this->SuspendLayout();
 			// 
 			// label1
@@ -78,7 +81,7 @@ namespace Multiverse {
 			this->button1->BackColor = System::Drawing::Color::Khaki;
 			this->button1->Font = (gcnew System::Drawing::Font(L"Consolas", 19.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->button1->Location = System::Drawing::Point(289, 267);
+			this->button1->Location = System::Drawing::Point(289, 207);
 			this->button1->Name = L"button1";
 			this->button1->Size = System::Drawing::Size(310, 73);
 			this->button1->TabIndex = 1;
@@ -91,7 +94,7 @@ namespace Multiverse {
 			this->button2->BackColor = System::Drawing::Color::Khaki;
 			this->button2->Font = (gcnew System::Drawing::Font(L"Consolas", 19.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->button2->Location = System::Drawing::Point(289, 355);
+			this->button2->Location = System::Drawing::Point(289, 286);
 			this->button2->Name = L"button2";
 			this->button2->Size = System::Drawing::Size(310, 73);
 			this->button2->TabIndex = 2;
@@ -104,7 +107,7 @@ namespace Multiverse {
 			this->button3->BackColor = System::Drawing::Color::Khaki;
 			this->button3->Font = (gcnew System::Drawing::Font(L"Consolas", 19.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->button3->Location = System::Drawing::Point(289, 443);
+			this->button3->Location = System::Drawing::Point(289, 444);
 			this->button3->Name = L"button3";
 			this->button3->Size = System::Drawing::Size(310, 73);
 			this->button3->TabIndex = 3;
@@ -118,13 +121,26 @@ namespace Multiverse {
 			this->label2->BackColor = System::Drawing::Color::Transparent;
 			this->label2->Font = (gcnew System::Drawing::Font(L"Consolas", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->label2->Location = System::Drawing::Point(59, 170);
+			this->label2->Location = System::Drawing::Point(67, 144);
 			this->label2->Name = L"label2";
 			this->label2->Size = System::Drawing::Size(714, 46);
 			this->label2->TabIndex = 4;
 			this->label2->Text = L"Immerse yourself in a frantic collection of minigames that will \r\nchallenge your "
 				L"reflexes, your wit, and your adaptability.";
 			this->label2->TextAlign = System::Drawing::ContentAlignment::TopCenter;
+			// 
+			// button4
+			// 
+			this->button4->BackColor = System::Drawing::Color::Khaki;
+			this->button4->Font = (gcnew System::Drawing::Font(L"Consolas", 19.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->button4->Location = System::Drawing::Point(289, 365);
+			this->button4->Name = L"button4";
+			this->button4->Size = System::Drawing::Size(310, 73);
+			this->button4->TabIndex = 5;
+			this->button4->Text = L"Play Pokemon";
+			this->button4->UseVisualStyleBackColor = false;
+			this->button4->Click += gcnew System::EventHandler(this, &Form_Menu::button4_Click);
 			// 
 			// Form_Menu
 			// 
@@ -133,6 +149,7 @@ namespace Multiverse {
 			this->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"$this.BackgroundImage")));
 			this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->ClientSize = System::Drawing::Size(882, 553);
+			this->Controls->Add(this->button4);
 			this->Controls->Add(this->label2);
 			this->Controls->Add(this->button3);
 			this->Controls->Add(this->button2);
@@ -168,5 +185,12 @@ namespace Multiverse {
 		Application::Exit();
 	}
 
-	};
+	private: System::Void button4_Click(System::Object^ sender, System::EventArgs^ e) 
+	{
+		this->Hide();
+		Form_Game3^ form_juego = gcnew Form_Game3();
+		form_juego->ShowDialog();
+		this->Show();
+	}
+};
 }

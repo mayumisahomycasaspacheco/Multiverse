@@ -14,7 +14,6 @@ private:
 	Pokemon^ pokemon;
 	Pokeball^ pokeball;
 
-	Bitmap^ fondo;
 	Bitmap^ sprite_pokemon;
 
 	Random^ azar;
@@ -54,10 +53,9 @@ Controladora3::Controladora3(int ancho_ventana, int alto_ventana)
 
 	x_inicial = 200;
 	y_inicial = 300;
-	vidas = 10;
+	vidas = 5;
 	tiempo_total = 20;
 
-	fondo = gcnew Bitmap("sprites/Sprite-0003.png");
 	sprite_pokemon = gcnew Bitmap("sprites/Sprite-0007.png");
 
 	azar = gcnew Random();
@@ -79,8 +77,6 @@ Controladora3::~Controladora3()
 	delete pokeball;
 	delete jugador;
 	delete pokemon;
-
-	delete fondo;
 	delete sprite_pokemon;
 }
 
@@ -129,16 +125,58 @@ void Controladora3::mover()
 	}
 }
 
-bool Controladora3::juego_terminado()
+void Controladora3::revisar_colisiones()
 {
-	return estado != 0;
+	if (estado != 0 || pokeball == nullptr)
+	{
+		return;
+	}
+
+	if (pokeball->esta_volando())
+	{
+		if (pokeball->area_colision().IntersectsWith(pokemon->area_colision()))
+		{
+			pokeball->atrapar();
+			pokemon->capturar();
+			capturas = capturas + 1;
+		}
+
+		else if (pokeball->salio_de_ventana(ancho_ventana, alto_ventana))
+		{
+			quitar_pokeball();
+			perder_vida();
+		}
+	}
+
+	else if (pokeball->termino_captura())
+	{
+		quitar_pokeball();
+		pokemon->reaparecer(ancho_ventana, alto_ventana);
+	}
+}
+
+void Controladora3::quitar_pokeball()
+{
+	delete pokeball;
+	pokeball = nullptr;
+}
+
+void Controladora3::perder_vida()
+{
+	vidas = vidas - 1;
+	jugador->regresar_inicio();
+
+	if (vidas <= 0)
+	{
+		vidas = 0;
+		estado = 2;
+	}
 }
 
 void Controladora3::dibujar(Graphics^ graphics)
 {
 	graphics->InterpolationMode = System::Drawing::Drawing2D::InterpolationMode::NearestNeighbor;
 	graphics->PixelOffsetMode = System::Drawing::Drawing2D::PixelOffsetMode::Half;
-	graphics->DrawImage(fondo, 0, 0, ancho_ventana, alto_ventana);
 
 	pokemon->dibujar_pokemon(graphics);
 
@@ -148,4 +186,24 @@ void Controladora3::dibujar(Graphics^ graphics)
 	}
 
 	jugador->dibujar_jugador(graphics);
+
+	System::Drawing::Font^ fuente = gcnew System::Drawing::Font("Arial", 14);
+	graphics->DrawString("Vidas: " + vidas + "     Tiempo: " + segundos_restantes + "     Capturas: " + capturas, fuente, Brushes::White, 10, 10);
+
+	if (estado == 1)
+	{
+		System::Drawing::Font^ fuente_grande = gcnew System::Drawing::Font("Arial", 40);
+		graphics->DrawString("GANASTE", fuente_grande, Brushes::Gold, (float)(ancho_ventana / 2 - 130), (float)(alto_ventana / 2 - 40));
+	}
+
+	else if (estado == 2)
+	{
+		System::Drawing::Font^ fuente_grande = gcnew System::Drawing::Font("Arial", 40);
+		graphics->DrawString("PERDISTE", fuente_grande, Brushes::Red, (float)(ancho_ventana / 2 - 140), (float)(alto_ventana / 2 - 40));
+	}
+}
+
+bool Controladora3::juego_terminado()
+{
+	return estado != 0;
 }

@@ -19,7 +19,7 @@ namespace Multiverse {
 		Form_Game3(void)
 		{
 			InitializeComponent();
-			
+
 			controladora = gcnew Controladora3(this->ClientSize.Width, this->ClientSize.Height);
 
 			tecla_arriba = false;
@@ -32,7 +32,7 @@ namespace Multiverse {
 
 	protected:
 		/// <summary>
-		/// Limpiar los recursos que se estén usando.
+		/// Limpiar los recursos que se esten usando.
 		/// </summary>
 		~Form_Game3()
 		{
@@ -45,45 +45,44 @@ namespace Multiverse {
 		}
 
 	private:
-		/// <summary>
-		/// Variable del diseñador necesaria.
-		/// </summary>
 		Controladora3^ controladora;
-	
-	private: System::Windows::Forms::Timer^ timer1;
-	private: System::Windows::Forms::Button^ button1;
+		System::Windows::Forms::Timer^ timer1;
+		System::Windows::Forms::Button^ button1;
 	private: System::ComponentModel::IContainer^ components;
 
-		   bool tecla_arriba, tecla_abajo, tecla_izquierda, tecla_derecha;
 
+		bool tecla_arriba, tecla_abajo, tecla_izquierda, tecla_derecha;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
-		/// Método necesario para admitir el Diseñador. No se puede modificar
-		/// el contenido de este método con el editor de código.
+		/// Metodo necesario para admitir el Disenador. No se puede modificar
+		/// el contenido de este metodo con el editor de codigo.
 		/// </summary>
 		void InitializeComponent(void)
 		{
 			this->components = (gcnew System::ComponentModel::Container());
+			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(Form_Game3::typeid));
 			this->timer1 = (gcnew System::Windows::Forms::Timer(this->components));
 			this->button1 = (gcnew System::Windows::Forms::Button());
 			this->SuspendLayout();
 			// 
 			// timer1
 			// 
-			this->timer1->Enabled = true;
-			this->timer1->Interval = 30;
+			this->timer1->Interval = 50;
+			this->timer1->Tick += gcnew System::EventHandler(this, &Form_Game3::timer1_Tick);
 			// 
 			// button1
 			// 
+			this->button1->BackColor = System::Drawing::Color::Khaki;
 			this->button1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 16.2F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->button1->Location = System::Drawing::Point(478, 506);
+			this->button1->Location = System::Drawing::Point(760, 540);
 			this->button1->Name = L"button1";
-			this->button1->Size = System::Drawing::Size(145, 46);
+			this->button1->Size = System::Drawing::Size(132, 48);
 			this->button1->TabIndex = 0;
+			this->button1->TabStop = false;
 			this->button1->Text = L"Back";
-			this->button1->UseVisualStyleBackColor = true;
+			this->button1->UseVisualStyleBackColor = false;
 			this->button1->Click += gcnew System::EventHandler(this, &Form_Game3::button1_Click);
 			this->button1->PreviewKeyDown += gcnew System::Windows::Forms::PreviewKeyDownEventHandler(this, &Form_Game3::button1_PreviewKeyDown);
 			// 
@@ -91,8 +90,13 @@ namespace Multiverse {
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(1006, 585);
+			this->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"$this.BackgroundImage")));
+			this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
+			this->ClientSize = System::Drawing::Size(900, 600);
 			this->Controls->Add(this->button1);
+			this->DoubleBuffered = true;
+			this->KeyPreview = true;
+			this->MaximizeBox = false;
 			this->Name = L"Form_Game3";
 			this->Text = L"Form_Game3";
 			this->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &Form_Game3::Form_Game3_Paint);
@@ -102,7 +106,9 @@ namespace Multiverse {
 
 		}
 #pragma endregion
+
 	private:
+
 		void actualizar_direccion()
 		{
 			if (tecla_izquierda)
@@ -130,66 +136,89 @@ namespace Multiverse {
 				controladora->direccion_jugador(Direccion::Ninguna);
 			}
 		}
-	private: System::Void Form_Game3_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) 
-	{
-		controladora->dibujar(e->Graphics);
-	}
-	private: System::Void Form_Game3_KeyDown(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) 
-	{
-		if (e->KeyCode == Keys::Up)
+
+		System::Void timer1_Tick(System::Object^ sender, System::EventArgs^ e)
 		{
-			tecla_arriba = true;
+			controladora->mover();
+			controladora->revisar_colisiones();
+
+			this->Invalidate();
+
+			if (controladora->juego_terminado())
+			{
+				timer1->Stop();
+			}
 		}
 
-		else if (e->KeyCode == Keys::Down)
+		System::Void Form_Game3_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e)
 		{
-			tecla_abajo = true;
+			controladora->dibujar(e->Graphics);
 		}
 
-		else if (e->KeyCode == Keys::Left)
+		System::Void Form_Game3_KeyDown(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e)
 		{
-			tecla_izquierda = true;
+			if (e->KeyCode == Keys::Up)
+			{
+				tecla_arriba = true;
+			}
+
+			else if (e->KeyCode == Keys::Down)
+			{
+				tecla_abajo = true;
+			}
+
+			else if (e->KeyCode == Keys::Left)
+			{
+				tecla_izquierda = true;
+			}
+
+			else if (e->KeyCode == Keys::Right)
+			{
+				tecla_derecha = true;
+			}
+
+			else if (e->KeyCode == Keys::Space)
+			{
+				controladora->lanzar_pokeball();
+				e->Handled = true;
+			}
+
+			actualizar_direccion();
 		}
 
-		else if (e->KeyCode == Keys::Right)
+		System::Void Form_Game3_KeyUp(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e)
 		{
-			tecla_derecha = true;
+			if (e->KeyCode == Keys::Up)
+			{
+				tecla_arriba = false;
+			}
+
+			else if (e->KeyCode == Keys::Down)
+			{
+				tecla_abajo = false;
+			}
+
+			else if (e->KeyCode == Keys::Left)
+			{
+				tecla_izquierda = false;
+			}
+
+			else if (e->KeyCode == Keys::Right)
+			{
+				tecla_derecha = false;
+			}
+
+			actualizar_direccion();
 		}
 
-		else if (e->KeyCode == Keys::Space)
+		System::Void button1_PreviewKeyDown(System::Object^ sender, System::Windows::Forms::PreviewKeyDownEventArgs^ e)
 		{
-			e->Handled = true;
-		}
-	}
-	private: System::Void Form_Game3_KeyUp(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) 
-	{
-		if (e->KeyCode == Keys::Up)
-		{
-			tecla_arriba = false;
+			e->IsInputKey = true;
 		}
 
-		else if (e->KeyCode == Keys::Down)
+		System::Void button1_Click(System::Object^ sender, System::EventArgs^ e)
 		{
-			tecla_abajo = false;
+			this->Close();
 		}
-
-		else if (e->KeyCode == Keys::Left)
-		{
-			tecla_izquierda = false;
-		}
-
-		else if (e->KeyCode == Keys::Right)
-		{
-			tecla_derecha = false;
-		}
-	}
-private: System::Void button1_PreviewKeyDown(System::Object^ sender, System::Windows::Forms::PreviewKeyDownEventArgs^ e) 
-{
-	e->IsInputKey = true;
-}
-private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) 
-{
-	this->Close();
-}
-};
+	};
 }

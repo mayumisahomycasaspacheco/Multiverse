@@ -10,5 +10,5 @@ int main(array<String^>^ args)
 {
 	Application::EnableVisualStyles();
 	Application::SetCompatibleTextRenderingDefault(false);
-	Application::Run(gcnew Multiverse::Form_Game3());
+	Application::Run(gcnew Multiverse::Form_Menu());
 }
